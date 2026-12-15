@@ -10,11 +10,12 @@ import {
   Copy,
   MapPin,
   Share2,
+  Smartphone,
   Sparkles,
 } from "lucide-react";
 import { NAV_CATEGORIES, type NavCategoryId } from "@/data/navigation";
 import { db, type LastReadRecord } from "@/lib/db";
-import { copyTextSafe } from "@/lib/native-bridge";
+import { copyTextSafe, isNativePlatform } from "@/lib/native-bridge";
 import { useHydrated } from "@/lib/use-hydrated";
 import { ShareAyahModal } from "@/features/quran/ShareAyahModal";
 import { MoodGuidanceSection } from "@/components/MoodGuidanceSection";
@@ -586,6 +587,31 @@ export default function HomePage() {
       <MoodGuidanceSection />
 
       <SituationalDoaSection />
+
+      {hydrated && !isNativePlatform() && (
+        <section className="surface-card flex flex-wrap items-center justify-between gap-3 rounded-2xl border-amber-500/30 p-4 sm:p-5">
+          <div className="flex min-w-0 items-start gap-3">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--gold-soft)] text-[var(--gold)]">
+              <Smartphone className="h-5 w-5" />
+            </div>
+            <div className="min-w-0">
+              <p className="text-sm font-bold text-[var(--text)]">
+                Tersedia Aplikasi Android APK Resmi AUDIRA QSH
+              </p>
+              <p className="mt-0.5 text-xs text-[var(--text-muted)]">
+                Nikmati pengalaman ibadah offline-first, adzan otomatis, dan getar tasbih dengan verifikasi SHA-256 &amp; lisensi resmi.
+              </p>
+            </div>
+          </div>
+          <Link
+            href="/unduh"
+            className="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-[var(--accent)] px-4 py-2 text-xs font-bold text-[var(--accent-foreground)] transition hover:bg-[var(--accent-hover)]"
+          >
+            <span>Unduh APK &amp; Lisensi</span>
+            <ArrowRight className="h-3.5 w-3.5" />
+          </Link>
+        </section>
+      )}
 
       <ShareAyahModal
         open={shareOpen}

@@ -585,6 +585,9 @@ export default function LainnyaPage() {
               : "Di Android (Chrome): buka menu ⋮ → Tambahkan ke Layar Utama / Install App. Di iOS (Safari): tekan ikon Bagikan → Tambah ke Layar Utama."}
           </p>
           <div className="mt-2.5 flex flex-wrap gap-3 text-[11px]">
+            <Link href="/unduh" className="font-semibold text-[var(--gold)] hover:underline">
+              {nativeApp ? "Info Rilis & Bagikan APK" : "Unduh Android APK & SHA-256"}
+            </Link>
             <Link href="/tentang" className="font-semibold text-[var(--accent)] hover:underline">
               Tentang &amp; Aturan
             </Link>

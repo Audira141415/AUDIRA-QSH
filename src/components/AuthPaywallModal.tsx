@@ -26,9 +26,7 @@ import { triggerHaptic } from "@/lib/native-bridge";
 import { isDemoBillingEnabled } from "@/lib/supabase";
 import { useHydrated } from "@/lib/use-hydrated";
 import { isProActive, useAuthStore } from "@/stores/authStore";
-import { useSettingsStore } from "@/stores/settingsStore";
-
-const CURRENT_LEGAL_VERSION = "2026-12-15";
+import { CURRENT_LEGAL_VERSION, useSettingsStore } from "@/stores/settingsStore";
 
 export function AuthPaywallModal() {
   const hydrated = useHydrated();

@@ -11,6 +11,8 @@ export type AppTheme = "parchment" | "sepia" | "dark";
 export type ArabicFontFamily = "scheherazade" | "amiri";
 export type ReadingMode = "list" | "mushaf";
 
+export const CURRENT_LEGAL_VERSION = "2026-12-15";
+
 export const DEFAULT_PRAYER_ALERTS: Record<FardhuPrayerKey, boolean> = {
   subuh: true,
   dzuhur: true,

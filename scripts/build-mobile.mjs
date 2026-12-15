@@ -94,6 +94,11 @@ try {
   restoreApiDir();
 }
 
+const outDownloadsDir = path.join(rootDir, "out", "downloads");
+if (fs.existsSync(outDownloadsDir)) {
+  fs.rmSync(outDownloadsDir, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });
+}
+
 const checkFiles = [
   path.join(rootDir, "out", "index.html"),
   path.join(rootDir, "out", "quran", "1", "index.html"),

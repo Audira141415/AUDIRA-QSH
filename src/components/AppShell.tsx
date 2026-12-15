@@ -426,12 +426,20 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
           <div className="flex items-center justify-between px-1 text-[10px] text-[var(--text-muted)]">
             <span>© 2026 AUDIRA</span>
-            <Link
-              href="/lisensi"
-              className="font-semibold hover:text-[var(--accent)] hover:underline"
-            >
-              Lisensi &amp; Legal
-            </Link>
+            <div className="flex items-center gap-2.5">
+              <Link
+                href="/unduh"
+                className="font-semibold text-[var(--gold)] hover:underline"
+              >
+                Unduh APK
+              </Link>
+              <Link
+                href="/lisensi"
+                className="font-semibold hover:text-[var(--accent)] hover:underline"
+              >
+                Lisensi &amp; Legal
+              </Link>
+            </div>
           </div>
         </div>
       </aside>
@@ -731,6 +739,13 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               <div className="flex items-center justify-between border-t border-[var(--border)]/70 pt-3 text-[11px] text-[var(--text-muted)]">
                 <span>© 2026 AUDIRA · v0.1.0</span>
                 <div className="flex gap-3">
+                  <Link
+                    href="/unduh"
+                    onClick={() => setMenuOpen(false)}
+                    className="font-semibold text-[var(--gold)]"
+                  >
+                    Unduh APK
+                  </Link>
                   <Link
                     href="/tentang"
                     onClick={() => setMenuOpen(false)}

@@ -1,4 +1,4 @@
-const CACHE_NAME = "audira-qsh-v7";
+const CACHE_NAME = "audira-qsh-v8";
 const STATIC_ASSETS = [
   "/",
   "/quran",
@@ -13,6 +13,7 @@ const STATIC_ASSETS = [
   "/zakat",
   "/akun",
   "/lainnya",
+  "/unduh",
   "/tentang",
   "/lisensi",
   "/privasi",
