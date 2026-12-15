@@ -1,0 +1,62 @@
+AUDIRA PROPRIETARY COMMERCIAL SOFTWARE LICENSE
+================================================
+Copyright (c) 2026 Agus Dwi Rianto (AUDIRA)
+Organisasi: Audira Multimedia Digital / Audira Sukses Mandiri
+Situs Resmi: https://audira.my.id
+Email: agusdwirianto@gmail.com
+WhatsApp: +62 821-1200-1600
+
+ALL RIGHTS RESERVED — LISENSI KOMERSIAL BERBAYAR
+
+Perangkat lunak ini ("AUDIRA QSH", termasuk seluruh kode sumber, desain antarmuka,
+aset grafis, skema basis data, plugin native Android, skrip build, dan dokumentasi)
+merupakan kekayaan intelektual eksklusif milik Agus Dwi Rianto (AUDIRA) /
+Audira Multimedia Digital / Audira Sukses Mandiri.
+
+1. PEMBERIAN LISENSI (PAID COMMERCIAL LICENSE)
+   Penggunaan, kompilasi, instalasi, atau pengoperasian perangkat lunak ini di luar
+   evaluasi internal pemilik hak cipta HANYA diizinkan bagi pemegang sertifikat
+   atau perjanjian Lisensi Komersial Berbayar resmi yang diterbitkan secara tertulis
+   oleh AUDIRA.
+
+2. PEMBATASAN KERAS
+   Tanpa izin tertulis dan lisensi komersial berbayar yang sah dari AUDIRA, Anda
+   DILARANG KERAS untuk:
+   a. Menyalin, memperbanyak, mendistribusikan, menjual kembali (resell), menyewakan,
+      atau mensublisensikan sebagian atau seluruh kode sumber maupun paket biner
+      (Web/PWA/APK/AAB);
+   b. Mengubah merek (white-label), menghapus atribusi hak cipta AUDIRA, atau
+      menerbitkan ulang aplikasi ini ke Google Play Store, Apple App Store, atau
+      platform distribusi lainnya atas nama pihak lain;
+   c. Mempublikasikan repositori privat ini ke publik tanpa persetujuan tertulis
+      dari pemilik hak cipta;
+   d. Mengeksploitasi atau mem-bypass mekanisme proteksi langganan/billing QSH Pro.
+
+3. HAK LISENSI BERBAYAR
+   Pembelian lisensi komersial resmi (Single App License / Enterprise / Source Code
+   License) mencakup hak penggunaan sesuai kontrak tertulis (jumlah domain/package ID,
+   cakupan dukungan teknis, serta hak modifikasi internal).
+
+4. PENYANGKALAN JAMINAN (DISCLAIMER)
+   PERANGKAT LUNAK INI DISEDIAKAN "SEBAGAIMANA ADANYA" (AS IS), TANPA JAMINAN APA PUN,
+   BAIK TERSURAT MAUPUN TERSIRAT, TERMASUK NAMUN TIDAK TERBATAS PADA JAMINAN KELAYAKAN
+   DAGANG ATAU KESESUAIAN UNTUK TUJUAN TERTENTU. PEMILIK HAK CIPTA TIDAK BERTANGGUNG
+   JAWAB ATAS KERUGIAN LANGSUNG MAUPUN TIDAK LANGSUNG AKIBAT PENGGUNAAN PERANGKAT LUNAK.
+
+5. PENGAKHIRAN LISENSI
+   Lisensi berakhir secara otomatis apabila terjadi pelanggaran terhadap ketentuan
+   di atas, dan seluruh salinan perangkat lunak wajib segera dimusnahkan.
+
+6. ATRIBUSI PIHAK KETIGA
+   - Pustaka open-source di `package.json` tunduk pada lisensi masing-masing
+     (MIT / Apache-2.0 / ISC).
+   - Data teks Al-Qur'an, terjemahan Bahasa Indonesia, Tafsir Kemenag RI, dan
+     katalog doa publik bersumber dari layanan pihak ketiga (EQuran.id & AlQuran.cloud).
+
+Untuk pembelian Lisensi Komersial Berbayar, kerja sama white-label, atau lisensi
+enterprise, hubungi:
+- Nama      : Agus Dwi Rianto (AUDIRA)
+- Organisasi: Audira Multimedia Digital / Audira Sukses Mandiri
+- Website   : https://audira.my.id
+- Email     : agusdwirianto@gmail.com
+- WhatsApp  : +62 821-1200-1600

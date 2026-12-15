@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">AUDIRA QSH</string>
+    <string name="title_activity_main">AUDIRA QSH</string>
+    <string name="package_name">id.my.audira.qsh</string>
+    <string name="custom_url_scheme">id.my.audira.qsh</string>
+</resources>
