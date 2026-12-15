@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { Calculator, CheckCircle2, Coins, Info, Scale, Users } from "lucide-react";
 import { SpeakButton } from "@/components/SpeakButton";
 import {
@@ -509,6 +510,13 @@ export default function ZakatPage() {
           &ldquo;{activeNiat.translationText}&rdquo;
         </p>
       </section>
+
+      <p className="rounded-2xl border border-[var(--border)] bg-[var(--surface-muted)]/60 px-4 py-3 text-[11px] leading-relaxed text-[var(--text-muted)]">
+        Catatan: Hasil kalkulator ini merupakan estimasi alat bantu berdasarkan harga acuan yang Anda masukkan, bukan ketetapan resmi pajak/amil. Untuk kasus harta kompleks, rujuk BAZNAS, LAZ resmi, atau ulama setempat.{" "}
+        <Link href="/penafian" className="font-semibold text-[var(--accent)] hover:underline">
+          Baca Penafian Lengkap
+        </Link>
+      </p>
     </div>
   );
 }

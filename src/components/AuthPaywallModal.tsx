@@ -26,6 +26,9 @@ import { triggerHaptic } from "@/lib/native-bridge";
 import { isDemoBillingEnabled } from "@/lib/supabase";
 import { useHydrated } from "@/lib/use-hydrated";
 import { isProActive, useAuthStore } from "@/stores/authStore";
+import { useSettingsStore } from "@/stores/settingsStore";
+
+const CURRENT_LEGAL_VERSION = "2026-12-15";
 
 export function AuthPaywallModal() {
   const hydrated = useHydrated();
@@ -61,6 +64,9 @@ export function AuthPaywallModal() {
     useState<Exclude<PaymentMethodId, "voucher" | "trial">>("qris");
   const [voucherOpen, setVoucherOpen] = useState(false);
   const [voucherCode, setVoucherCode] = useState("");
+  const legalConsentVersion = useSettingsStore((s) => s.legalConsentVersion);
+  const acceptLegalConsent = useSettingsStore((s) => s.acceptLegalConsent);
+  const [consentChecked, setConsentChecked] = useState(false);
 
   const [busy, setBusy] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
@@ -86,11 +92,18 @@ export function AuthPaywallModal() {
   const handleAuthSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (busy) return;
+    if (modalTab === "register" && !consentChecked) {
+      setErrorMsg(
+        "Silakan centang persetujuan Ketentuan Layanan, Kebijakan Privasi, Penafian, & Lisensi AUDIRA sebelum mendaftar."
+      );
+      return;
+    }
     setBusy(true);
     setErrorMsg(null);
     setSuccessMsg(null);
     try {
       if (modalTab === "register") {
+        acceptLegalConsent(CURRENT_LEGAL_VERSION);
         const res = await register({ name, email, password });
         if (res.requiresEmailConfirmation) {
           setSuccessMsg(
@@ -101,6 +114,9 @@ export function AuthPaywallModal() {
         }
       } else {
         await login({ email, password });
+        if (!legalConsentVersion) {
+          acceptLegalConsent(CURRENT_LEGAL_VERSION);
+        }
       }
       void triggerHaptic("medium");
       setPassword("");
@@ -430,6 +446,36 @@ export function AuthPaywallModal() {
                   )}
                 </div>
 
+                {modalTab === "register" && (
+                  <label className="flex cursor-pointer items-start gap-2 rounded-xl border border-[var(--border)] bg-[var(--bg)] p-3 text-[11px] leading-relaxed text-[var(--text-muted)]">
+                    <input
+                      type="checkbox"
+                      checked={consentChecked}
+                      onChange={(e) => setConsentChecked(e.target.checked)}
+                      className="mt-0.5 h-4 w-4 shrink-0 accent-[var(--accent)]"
+                    />
+                    <span>
+                      Saya berusia minimal 13 tahun (atau didampingi orang tua) serta menyetujui{" "}
+                      <Link href="/ketentuan" onClick={closeModal} className="font-semibold text-[var(--accent)] underline">
+                        Ketentuan Layanan
+                      </Link>
+                      ,{" "}
+                      <Link href="/privasi" onClick={closeModal} className="font-semibold text-[var(--accent)] underline">
+                        Kebijakan Privasi
+                      </Link>
+                      ,{" "}
+                      <Link href="/penafian" onClick={closeModal} className="font-semibold text-[var(--accent)] underline">
+                        Penafian
+                      </Link>
+                      , &amp;{" "}
+                      <Link href="/lisensi" onClick={closeModal} className="font-semibold text-[var(--accent)] underline">
+                        Lisensi AUDIRA
+                      </Link>
+                      .
+                    </span>
+                  </label>
+                )}
+
                 <button
                   type="submit"
                   disabled={busy}
@@ -730,14 +776,33 @@ export function AuthPaywallModal() {
                   : "Mode Simulasi Lokal — tidak ada penagihan nyata. Isi .env.local untuk mengaktifkan Supabase Auth & Cloud Sync."}
               </p>
 
-              <div className="flex items-center justify-center gap-3 text-[11px] text-[var(--text-muted)]">
-                <Link href="/privasi" onClick={closeModal} className="hover:text-[var(--accent)] hover:underline">
-                  Kebijakan Privasi
-                </Link>
-                <span>·</span>
-                <Link href="/ketentuan" onClick={closeModal} className="hover:text-[var(--accent)] hover:underline">
-                  Ketentuan Layanan
-                </Link>
+              <div className="space-y-1 text-center text-[11px] text-[var(--text-muted)]">
+                <p>
+                  Dengan melanjutkan, Anda menyetujui{" "}
+                  <Link href="/ketentuan" onClick={closeModal} className="font-semibold text-[var(--accent)] hover:underline">
+                    Ketentuan
+                  </Link>
+                  ,{" "}
+                  <Link href="/privasi" onClick={closeModal} className="font-semibold text-[var(--accent)] hover:underline">
+                    Privasi
+                  </Link>
+                  ,{" "}
+                  <Link href="/penafian" onClick={closeModal} className="font-semibold text-[var(--accent)] hover:underline">
+                    Penafian
+                  </Link>
+                  ,{" "}
+                  <Link href="/pengembalian-dana" onClick={closeModal} className="font-semibold text-[var(--accent)] hover:underline">
+                    Refund
+                  </Link>
+                  , &amp;{" "}
+                  <Link href="/lisensi" onClick={closeModal} className="font-semibold text-[var(--accent)] hover:underline">
+                    Lisensi AUDIRA
+                  </Link>
+                  .
+                </p>
+                <p className="text-[10px]">
+                  © 2026 AUDIRA · Agus Dwi Rianto · All Rights Reserved
+                </p>
               </div>
             </div>
           )}

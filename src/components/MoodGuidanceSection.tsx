@@ -143,6 +143,13 @@ export function MoodGuidanceSection() {
           </div>
         </article>
       </div>
+
+      <p className="text-[11px] leading-relaxed text-[var(--text-muted)]">
+        Refleksi spiritual ini bukan layanan medis atau konseling psikologis. Bila mengalami krisis kesehatan jiwa, hubungi tenaga profesional atau layanan darurat 119.{" "}
+        <Link href="/penafian" className="font-semibold text-[var(--accent)] hover:underline">
+          Baca Penafian
+        </Link>
+      </p>
     </section>
   );
 }

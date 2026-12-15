@@ -369,13 +369,21 @@ export default function QiblaPage() {
 
         <div className="mt-5 flex items-start gap-2.5 rounded-2xl border border-[var(--border)] bg-[var(--surface-muted)]/60 p-4 text-xs leading-relaxed text-[var(--text-muted)]">
           <Compass className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent)]" />
-          <p>
-            {sensorActive
-              ? "Sensor kompas aktif. Putar perangkat Anda secara mendatar hingga penanda Ka'bah berada tepat di atas dan sejajar."
-              : relativeOnlyWarning
-              ? `Perangkat hanya menyediakan orientasi relatif tanpa magnetometer Utara sejati, sehingga kompas otomatis dinonaktifkan untuk mencegah arah keliru. Gunakan panduan statis: dari Utara sejati (0°), arahkan ${qibla.bearing}° searah jarum jam (${qibla.cardinal}).`
-              : `Perangkat tanpa sensor kompas (seperti desktop/laptop) menampilkan panduan statis: dari arah Utara sejati (0°), arahkan ${qibla.bearing}° searah jarum jam (${qibla.cardinal}).`}
-          </p>
+          <div className="space-y-1.5">
+            <p>
+              {sensorActive
+                ? "Sensor kompas aktif. Putar perangkat Anda secara mendatar hingga penanda Ka'bah berada tepat di atas dan sejajar."
+                : relativeOnlyWarning
+                ? `Perangkat hanya menyediakan orientasi relatif tanpa magnetometer Utara sejati, sehingga kompas otomatis dinonaktifkan untuk mencegah arah keliru. Gunakan panduan statis: dari Utara sejati (0°), arahkan ${qibla.bearing}° searah jarum jam (${qibla.cardinal}).`
+                : `Perangkat tanpa sensor kompas (seperti desktop/laptop) menampilkan panduan statis: dari arah Utara sejati (0°), arahkan ${qibla.bearing}° searah jarum jam (${qibla.cardinal}).`}
+            </p>
+            <p className="text-[11px]">
+              Kalibrasi sensor kompas dengan gerakan angka 8 dan jauhkan dari casing magnetik atau logam.{" "}
+              <Link href="/penafian" className="font-semibold text-[var(--accent)] hover:underline">
+                Penafian Akurasi Sensor
+              </Link>
+            </p>
+          </div>
         </div>
       </section>
     </div>

@@ -8,6 +8,7 @@ import {
   GraduationCap,
   HandHeart,
   Home,
+  ShieldCheck,
   SlidersHorizontal,
   Sparkles,
   Target,
@@ -186,6 +187,15 @@ export const NAV_CATEGORIES: NavCategory[] = [
         icon: SlidersHorizontal,
         category: "pribadi",
       },
+      {
+        href: "/tentang",
+        label: "Tentang, Aturan & Lisensi",
+        shortLabel: "Tentang",
+        description: "EULA, lisensi AUDIRA, ketentuan & privasi",
+        badge: "Lisensi",
+        icon: ShieldCheck,
+        category: "pribadi",
+      },
     ],
   },
 ];
@@ -207,6 +217,12 @@ const SECONDARY_ROUTES = [
   "/ibadah",
   "/asmaul-husna",
   "/lainnya",
+  "/tentang",
+  "/lisensi",
+  "/privasi",
+  "/ketentuan",
+  "/penafian",
+  "/pengembalian-dana",
 ];
 
 export function isSecondaryRoute(pathname: string): boolean {

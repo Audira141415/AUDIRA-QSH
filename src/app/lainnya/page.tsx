@@ -13,7 +13,9 @@ import {
   HardDrive,
   LayoutGrid,
   MapPin,
+  Scale,
   Search,
+  ShieldCheck,
   SlidersHorizontal,
   Smartphone,
   Trash2,
@@ -583,13 +585,70 @@ export default function LainnyaPage() {
               : "Di Android (Chrome): buka menu ⋮ → Tambahkan ke Layar Utama / Install App. Di iOS (Safari): tekan ikon Bagikan → Tambah ke Layar Utama."}
           </p>
           <div className="mt-2.5 flex flex-wrap gap-3 text-[11px]">
+            <Link href="/tentang" className="font-semibold text-[var(--accent)] hover:underline">
+              Tentang &amp; Aturan
+            </Link>
+            <Link href="/lisensi" className="font-semibold text-[var(--accent)] hover:underline">
+              Lisensi &amp; EULA
+            </Link>
             <Link href="/privasi" className="font-semibold text-[var(--accent)] hover:underline">
               Kebijakan Privasi
             </Link>
             <Link href="/ketentuan" className="font-semibold text-[var(--accent)] hover:underline">
               Ketentuan Layanan
             </Link>
+            <Link href="/penafian" className="font-semibold text-[var(--accent)] hover:underline">
+              Penafian
+            </Link>
+            <Link href="/pengembalian-dana" className="font-semibold text-[var(--accent)] hover:underline">
+              Refund &amp; Anti-Abuse
+            </Link>
           </div>
+        </div>
+      </section>
+
+      {/* Tentang, Aturan & Lisensi Aplikasi */}
+      <section className="surface-card space-y-3 rounded-2xl p-5">
+        <div className="flex items-center justify-between gap-2">
+          <div className="flex items-center gap-2.5">
+            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[var(--gold-soft)] text-[var(--gold)]">
+              <Scale className="h-4.5 w-4.5" />
+            </div>
+            <div>
+              <h2 className="text-base font-bold text-[var(--text)]">
+                Tentang, Aturan &amp; Lisensi
+              </h2>
+              <p className="text-xs text-[var(--text-muted)]">
+                AUDIRA QSH v0.1.0 · Hak Cipta © 2026 Agus Dwi Rianto (AUDIRA)
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div className="divide-y divide-[var(--border)]/70 overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--bg)]">
+          {[
+            { href: "/tentang", label: "Tentang Aplikasi & Aturan Penggunaan", badge: "v0.1.0" },
+            { href: "/lisensi", label: "Lisensi Komersial, EULA & Atribusi", badge: "All Rights Reserved" },
+            { href: "/ketentuan", label: "Ketentuan Layanan (Terms of Service)", badge: "Aturan" },
+            { href: "/privasi", label: "Kebijakan Privasi Pengguna (UU PDP)", badge: "Privasi" },
+            { href: "/penafian", label: "Penafian Hukum, Keagamaan & Teknis", badge: "Liability" },
+            { href: "/pengembalian-dana", label: "Kebijakan Refund & Anti-Penyalahgunaan", badge: "Refund" },
+          ].map((doc) => (
+            <Link
+              key={doc.href}
+              href={doc.href}
+              className="flex items-center justify-between gap-2 px-3.5 py-3 text-xs font-semibold text-[var(--text)] transition hover:bg-[var(--surface-muted)]/60"
+            >
+              <span className="flex items-center gap-2">
+                <ShieldCheck className="h-4 w-4 shrink-0 text-[var(--accent)]" />
+                <span>{doc.label}</span>
+              </span>
+              <span className="inline-flex items-center gap-1 text-[11px] text-[var(--text-muted)]">
+                <span>{doc.badge}</span>
+                <ChevronRight className="h-3.5 w-3.5" />
+              </span>
+            </Link>
+          ))}
         </div>
       </section>
         </div>

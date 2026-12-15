@@ -38,6 +38,8 @@ interface SettingsState {
   hijriOffsetDays: number;
   tajwidEnabled: boolean;
   memorizeMode: boolean;
+  legalConsentVersion: string | null;
+  legalConsentAcceptedAt: number | null;
   setTheme: (theme: AppTheme) => void;
   setArabicFontSize: (size: number) => void;
   setArabicFontFamily: (family: ArabicFontFamily) => void;
@@ -56,6 +58,7 @@ interface SettingsState {
   setHijriOffsetDays: (days: number) => void;
   setTajwidEnabled: (enabled: boolean) => void;
   setMemorizeMode: (enabled: boolean) => void;
+  acceptLegalConsent: (version: string) => void;
 }
 
 export const useSettingsStore = create<SettingsState>()(
@@ -79,6 +82,8 @@ export const useSettingsStore = create<SettingsState>()(
       hijriOffsetDays: 0,
       tajwidEnabled: true,
       memorizeMode: false,
+      legalConsentVersion: null,
+      legalConsentAcceptedAt: null,
       setTheme: (theme) => set({ theme }),
       setArabicFontSize: (arabicFontSize) =>
         set({ arabicFontSize: Math.min(44, Math.max(22, arabicFontSize)) }),
@@ -109,6 +114,11 @@ export const useSettingsStore = create<SettingsState>()(
         set({ hijriOffsetDays: Math.max(-2, Math.min(2, Math.trunc(days))) }),
       setTajwidEnabled: (tajwidEnabled) => set({ tajwidEnabled }),
       setMemorizeMode: (memorizeMode) => set({ memorizeMode }),
+      acceptLegalConsent: (version) =>
+        set({
+          legalConsentVersion: version,
+          legalConsentAcceptedAt: Date.now(),
+        }),
     }),
     {
       name: "audira-qsh-settings",

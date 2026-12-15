@@ -10,14 +10,40 @@ export const metadata = {
 export default function PrivacyPolicyPage() {
   return (
     <div className="space-y-6">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-center justify-between gap-2">
         <Link
-          href="/akun"
+          href="/tentang"
           className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3 py-2 text-xs font-semibold text-[var(--text)] hover:bg-[var(--surface-muted)]"
         >
           <ArrowLeft className="h-4 w-4" />
-          <span>Kembali ke Akun</span>
+          <span>Tentang &amp; Legal</span>
         </Link>
+        <div className="flex flex-wrap gap-1.5 text-xs font-semibold">
+          <Link
+            href="/lisensi"
+            className="rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3 py-1.5 text-[var(--text-muted)] hover:text-[var(--accent)]"
+          >
+            Lisensi &amp; EULA
+          </Link>
+          <Link
+            href="/ketentuan"
+            className="rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3 py-1.5 text-[var(--text-muted)] hover:text-[var(--accent)]"
+          >
+            Ketentuan
+          </Link>
+          <Link
+            href="/penafian"
+            className="rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3 py-1.5 text-[var(--text-muted)] hover:text-[var(--accent)]"
+          >
+            Penafian
+          </Link>
+          <Link
+            href="/pengembalian-dana"
+            className="rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3 py-1.5 text-[var(--text-muted)] hover:text-[var(--accent)]"
+          >
+            Refund &amp; Anti-Abuse
+          </Link>
+        </div>
       </div>
 
       <header className="space-y-2">
@@ -65,7 +91,29 @@ export default function PrivacyPolicyPage() {
 
         <section className="space-y-2">
           <h2 className="text-base font-bold text-[var(--accent)]">
-            3. Layanan Pihak Ketiga
+            3. Dasar Pemrosesan, Retensi Data &amp; Kepatuhan UU PDP
+          </h2>
+          <p className="text-[var(--text-muted)]">
+            Pemrosesan data pribadi mengacu pada prinsip transparansi dan persetujuan pengguna sesuai <strong>UU No. 27 Tahun 2022 tentang Pelindungan Data Pribadi (UU PDP)</strong>. Data akun &amp; Cloud Sync disimpan selama akun Anda aktif dan dihapus permanen segera setelah Anda menggunakan fitur{" "}
+            <Link href="/akun" className="font-semibold text-[var(--accent)] underline">
+              Hapus Akun
+            </Link>{" "}
+            (maksimal 7 hari kerja untuk pembersihan log cadangan server). Komunikasi dengan server menggunakan enkripsi TLS/HTTPS.
+          </p>
+        </section>
+
+        <section className="space-y-2">
+          <h2 className="text-base font-bold text-[var(--accent)]">
+            4. Perlindungan Anak &amp; Batas Usia
+          </h2>
+          <p className="text-[var(--text-muted)]">
+            Pembuatan akun dan transaksi QSH Pro ditujukan bagi pengguna berusia minimal <strong>13 tahun</strong> (atau dengan pengawasan orang tua/wali). Modul edukasi seperti Belajar Iqro &amp; Hijaiyah dapat digunakan anak-anak secara lokal tanpa akun dan tanpa pelacakan data pribadi apa pun.
+          </p>
+        </section>
+
+        <section className="space-y-2">
+          <h2 className="text-base font-bold text-[var(--accent)]">
+            5. Layanan Pihak Ketiga
           </h2>
           <p className="text-[var(--text-muted)]">
             Aplikasi mengambil teks Al-Qur&apos;an, tafsir, audio murottal Qari, serta katalog doa dari penyedia publik (EQuran.id dan AlQuran.cloud), pelafalan Arab opsional melalui Cartesia TTS, serta autentikasi/sinkronisasi opsional melalui Supabase. Data yang sudah disimpan ke cache offline dapat diakses tanpa internet.
@@ -74,7 +122,7 @@ export default function PrivacyPolicyPage() {
 
         <section className="space-y-2">
           <h2 className="text-base font-bold text-[var(--accent)]">
-            4. Hak Akses, Ekspor &amp; Penghapusan Akun
+            6. Hak Akses, Ekspor &amp; Penghapusan Akun
           </h2>
           <p className="text-[var(--text-muted)]">
             Anda dapat mengekspor seluruh data ibadah lokal kapan saja dalam format JSON di halaman{" "}
@@ -91,7 +139,7 @@ export default function PrivacyPolicyPage() {
 
         <section className="space-y-2">
           <h2 className="text-base font-bold text-[var(--accent)]">
-            5. Kontak Pengelola
+            7. Kontak Pengelola &amp; Petugas Privasi
           </h2>
           <p className="text-[var(--text-muted)]">
             Jika Anda memiliki pertanyaan terkait privasi atau permintaan penghapusan data, hubungi kami melalui email{" "}

@@ -27,7 +27,7 @@
 - `/zakat` — Kalkulator Zakat Fitrah, Penghasilan, Maal & Emas + bacaan niat
 - `/akun` — Profil Akun, Reset Sandi, Cloud Sync (Gabung/Timpa), Langganan QSH Pro, Voucher & Hapus Akun
 - `/lainnya` — Backup/Restore JSON, Unduh Juz Amma / 114 Surah + Tafsir Offline, Pengelola Bookmark, Setelan Tampilan/Qari
-- `/privasi` & `/ketentuan` — Kebijakan Privasi & Ketentuan Layanan
+- `/tentang`, `/lisensi`, `/privasi`, `/ketentuan`, `/penafian` & `/pengembalian-dana` — Informasi Versi & Aturan Penggunaan, Lisensi Komersial & EULA AUDIRA, Kebijakan Privasi (UU PDP), Ketentuan Layanan, Penafian Hukum/Keagamaan/Medis & Batas Tanggung Jawab, serta Kebijakan Refund & Anti-Penyalahgunaan (lengkap dengan persetujuan clickwrap saat pendaftaran)
 
 ## 3. Verifikasi Terakhir
 - `npm run typecheck`: Lulus (0 error)

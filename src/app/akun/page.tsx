@@ -896,14 +896,35 @@ export default function AkunPage() {
       )}
 
       {/* LEGAL LINKS */}
-      <footer className="flex flex-wrap items-center justify-center gap-3 pb-2 text-xs text-[var(--text-muted)]">
-        <Link href="/privasi" className="hover:text-[var(--accent)] hover:underline">
-          Kebijakan Privasi
-        </Link>
-        <span>·</span>
-        <Link href="/ketentuan" className="hover:text-[var(--accent)] hover:underline">
-          Ketentuan Layanan
-        </Link>
+      <footer className="space-y-1.5 pb-2 text-center text-xs text-[var(--text-muted)]">
+        <div className="flex flex-wrap items-center justify-center gap-2.5">
+          <Link href="/tentang" className="hover:text-[var(--accent)] hover:underline">
+            Tentang &amp; Aturan
+          </Link>
+          <span>·</span>
+          <Link href="/lisensi" className="hover:text-[var(--accent)] hover:underline">
+            Lisensi &amp; EULA
+          </Link>
+          <span>·</span>
+          <Link href="/ketentuan" className="hover:text-[var(--accent)] hover:underline">
+            Ketentuan Layanan
+          </Link>
+          <span>·</span>
+          <Link href="/privasi" className="hover:text-[var(--accent)] hover:underline">
+            Kebijakan Privasi
+          </Link>
+          <span>·</span>
+          <Link href="/penafian" className="hover:text-[var(--accent)] hover:underline">
+            Penafian
+          </Link>
+          <span>·</span>
+          <Link href="/pengembalian-dana" className="hover:text-[var(--accent)] hover:underline">
+            Refund
+          </Link>
+        </div>
+        <p className="text-[11px]">
+          © 2026 AUDIRA (Agus Dwi Rianto) · All Rights Reserved
+        </p>
       </footer>
     </div>
   );

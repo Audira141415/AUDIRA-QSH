@@ -10,14 +10,40 @@ export const metadata = {
 export default function TermsOfServicePage() {
   return (
     <div className="space-y-6">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-center justify-between gap-2">
         <Link
-          href="/akun"
+          href="/tentang"
           className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3 py-2 text-xs font-semibold text-[var(--text)] hover:bg-[var(--surface-muted)]"
         >
           <ArrowLeft className="h-4 w-4" />
-          <span>Kembali ke Akun</span>
+          <span>Tentang &amp; Legal</span>
         </Link>
+        <div className="flex flex-wrap gap-1.5 text-xs font-semibold">
+          <Link
+            href="/lisensi"
+            className="rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3 py-1.5 text-[var(--text-muted)] hover:text-[var(--accent)]"
+          >
+            Lisensi &amp; EULA
+          </Link>
+          <Link
+            href="/privasi"
+            className="rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3 py-1.5 text-[var(--text-muted)] hover:text-[var(--accent)]"
+          >
+            Privasi
+          </Link>
+          <Link
+            href="/penafian"
+            className="rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3 py-1.5 text-[var(--text-muted)] hover:text-[var(--accent)]"
+          >
+            Penafian
+          </Link>
+          <Link
+            href="/pengembalian-dana"
+            className="rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3 py-1.5 text-[var(--text-muted)] hover:text-[var(--accent)]"
+          >
+            Refund &amp; Anti-Abuse
+          </Link>
+        </div>
       </div>
 
       <header className="space-y-2">
@@ -68,7 +94,46 @@ export default function TermsOfServicePage() {
 
         <section className="space-y-2">
           <h2 className="text-base font-bold text-[var(--accent)]">
-            4. Perubahan Layanan
+            4. Hak Kekayaan Intelektual &amp; Lisensi Komersial
+          </h2>
+          <p className="text-[var(--text-muted)]">
+            Seluruh kode sumber, desain antarmuka, aset audio internal, dan merek AUDIRA QSH dilindungi hak cipta milik <strong>Agus Dwi Rianto (AUDIRA)</strong>. Dilarang menyalin, mendistribusikan ulang, melakukan <em>white-label</em>, atau mem-bypass fitur berbayar tanpa izin resmi. Selengkapnya baca di halaman{" "}
+            <Link href="/lisensi" className="font-semibold text-[var(--accent)] underline">
+              Lisensi &amp; Hak Cipta
+            </Link>
+            .
+          </p>
+        </section>
+
+        <section className="space-y-2">
+          <h2 className="text-base font-bold text-[var(--accent)]">
+            5. Kelayakan Usia &amp; Larangan Penyalahgunaan Teknis
+          </h2>
+          <p className="text-[var(--text-muted)]">
+            Pendaftaran akun dan pembelian paket QSH Pro hanya diperbolehkan bagi pengguna berusia minimal 13 tahun (atau dengan persetujuan orang tua/wali). Pengguna dilarang melakukan <em>scraping</em> massal, otomasi bot, manipulasi voucher/billing, maupun penyebaran APK modifikasi (<em>modded APK</em>). Pelanggaran dapat mengakibatkan pemblokiran akun permanen sesuai{" "}
+            <Link href="/pengembalian-dana" className="font-semibold text-[var(--accent)] underline">
+              Kebijakan Refund &amp; Anti-Penyalahgunaan
+            </Link>
+            .
+          </p>
+        </section>
+
+        <section className="space-y-2">
+          <h2 className="text-base font-bold text-[var(--accent)]">
+            6. Pembatasan Tanggung Jawab &amp; Hukum yang Berlaku
+          </h2>
+          <p className="text-[var(--text-muted)]">
+            Aplikasi disediakan sebagaimana adanya (<em>AS IS</em>). Batas pertanggungjawaban hukum pengembang, pembebasan tuntutan (<em>indemnifikasi</em>), dan penafian fitur keagamaan/kesehatan diatur rinci dalam{" "}
+            <Link href="/penafian" className="font-semibold text-[var(--accent)] underline">
+              Penafian Hukum &amp; Keagamaan
+            </Link>
+            . Seluruh ketentuan ini tunduk pada hukum Republik Indonesia.
+          </p>
+        </section>
+
+        <section className="space-y-2">
+          <h2 className="text-base font-bold text-[var(--accent)]">
+            7. Perubahan Layanan
           </h2>
           <p className="text-[var(--text-muted)]">
             AUDIRA berhak memperbarui fitur aplikasi dan ketentuan layanan sewaktu-waktu demi peningkatan kualitas dan keamanan. Penggunaan aplikasi secara berkelanjutan berarti Anda menyetujui ketentuan yang berlaku.
