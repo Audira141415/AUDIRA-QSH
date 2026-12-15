@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   cleanArabicForSpeech,
+  formatArabicForTts,
   hasArabicChars,
   splitTextChunks,
 } from "@/lib/text-chunks";
@@ -26,5 +27,13 @@ describe("text-chunks", () => {
     for (const c of chunks) {
       expect(c.length).toBeLessThanOrEqual(100);
     }
+  });
+
+  it("inserts pauses between standalone Iqro harakat syllables while keeping normal sentences intact", () => {
+    expect(formatArabicForTts("أَ بَ تَ")).toBe("أَ، بَ، تَ");
+    expect(formatArabicForTts("أَ تَ جَ خَ")).toBe("أَ، تَ، جَ، خَ");
+    const sentence = "بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيمِ";
+    expect(formatArabicForTts(sentence)).toBe(cleanArabicForSpeech(sentence));
+    expect(formatArabicForTts(sentence)).not.toContain("،");
   });
 });

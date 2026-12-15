@@ -19,6 +19,7 @@ import {
 } from "@/lib/native-bridge";
 import {
   cleanArabicForSpeech,
+  formatArabicForTts,
   hasArabicChars,
   splitTextChunks,
 } from "@/lib/text-chunks";
@@ -77,7 +78,7 @@ export function SpeechPlayerBar() {
       const apiBase = process.env.NEXT_PUBLIC_API_BASE_URL || "";
       const useOfflineSpeechOnly = isStaticMobileBuild() && !apiBase;
       const arChunks = splitTextChunks(
-        cleanArabicForSpeech(currentItem.arabicText),
+        formatArabicForTts(currentItem.arabicText),
         650
       );
       for (const chunk of arChunks) {
@@ -226,10 +227,14 @@ export function SpeechPlayerBar() {
             advanceSegmentOrQueue();
           }
         })
-        .catch(() => {
+        .catch((err: unknown) => {
           if (speechTokenRef.current !== token) return;
           clearNativeProgressTimer();
-          setError("Pelafalan TTS perangkat tidak tersedia.");
+          const msg =
+            err instanceof Error && err.message.trim()
+              ? err.message.trim()
+              : "Pelafalan TTS perangkat tidak tersedia.";
+          setError(msg);
           setIsLoading(false);
           setIsPlaying(false);
         });
@@ -340,6 +345,11 @@ export function SpeechPlayerBar() {
         .catch((err: unknown) => {
           if (playTokenRef.current !== token) return;
           if (err instanceof Error && err.name === "AbortError") return;
+          if (!currentItem?.directAudioUrl) {
+            speakWithWebOrNativeTts();
+            return;
+          }
+          setError("Audio pelafalan gagal diputar.");
           setIsLoading(false);
           setIsPlaying(false);
         });
@@ -352,6 +362,7 @@ export function SpeechPlayerBar() {
     queueIndex,
     safeSegIndex,
     currentSeg,
+    currentItem?.directAudioUrl,
     isPlaying,
     playbackRate,
     speakWithWebOrNativeTts,

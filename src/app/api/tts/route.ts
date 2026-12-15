@@ -41,26 +41,84 @@ function checkRateLimit(request: Request): boolean {
   return true;
 }
 
-function isAllowedSameOrigin(request: Request): boolean {
+function getAllowedCorsOrigin(request: Request): {
+  allowed: boolean;
+  corsOrigin: string | null;
+} {
   const host = request.headers.get("host");
-  if (!host) return true;
   const origin = request.headers.get("origin");
+  const referer = request.headers.get("referer");
+
+  const allowedExternalOrigins = new Set<string>([
+    "https://localhost",
+    "http://localhost",
+    "capacitor://localhost",
+  ]);
+  const appUrl = process.env.NEXT_PUBLIC_APP_URL;
+  if (appUrl) {
+    try {
+      allowedExternalOrigins.add(new URL(appUrl).origin);
+    } catch {
+      // Ignore invalid configured app URL
+    }
+  }
+
   if (origin) {
     try {
-      if (new URL(origin).host !== host) return false;
+      const parsedOrigin = new URL(origin);
+      if (host && parsedOrigin.host === host) {
+        return { allowed: true, corsOrigin: null };
+      }
+      if (allowedExternalOrigins.has(parsedOrigin.origin)) {
+        return { allowed: true, corsOrigin: parsedOrigin.origin };
+      }
+      return { allowed: false, corsOrigin: null };
     } catch {
-      return false;
+      return { allowed: false, corsOrigin: null };
     }
   }
-  const referer = request.headers.get("referer");
-  if (referer) {
+
+  if (referer && host) {
     try {
-      if (new URL(referer).host !== host) return false;
+      const parsedReferer = new URL(referer);
+      if (
+        parsedReferer.host !== host &&
+        !allowedExternalOrigins.has(parsedReferer.origin)
+      ) {
+        return { allowed: false, corsOrigin: null };
+      }
     } catch {
-      return false;
+      return { allowed: false, corsOrigin: null };
     }
   }
-  return true;
+
+  return { allowed: true, corsOrigin: null };
+}
+
+function buildCorsHeaders(corsOrigin: string | null): Record<string, string> {
+  if (!corsOrigin) {
+    return { Vary: "Origin" };
+  }
+  return {
+    "Access-Control-Allow-Origin": corsOrigin,
+    "Access-Control-Allow-Methods": "GET, OPTIONS",
+    "Access-Control-Allow-Headers": "Content-Type",
+    Vary: "Origin",
+  };
+}
+
+export async function OPTIONS(request: Request) {
+  const { allowed, corsOrigin } = getAllowedCorsOrigin(request);
+  if (!allowed) {
+    return NextResponse.json(
+      { error: "Origin permintaan tidak diizinkan." },
+      { status: 403 }
+    );
+  }
+  return new NextResponse(null, {
+    status: 204,
+    headers: buildCorsHeaders(corsOrigin),
+  });
 }
 
 function getCacheKey(lang: string, voiceKey: string, text: string): string {
@@ -183,17 +241,20 @@ async function synthesizeFallbackGoogle(text: string): Promise<Buffer | null> {
 }
 
 export async function GET(request: Request) {
-  if (!isAllowedSameOrigin(request)) {
+  const { allowed, corsOrigin } = getAllowedCorsOrigin(request);
+  const corsHeaders = buildCorsHeaders(corsOrigin);
+
+  if (!allowed) {
     return NextResponse.json(
       { error: "Origin permintaan tidak diizinkan." },
-      { status: 403 }
+      { status: 403, headers: corsHeaders }
     );
   }
 
   if (!checkRateLimit(request)) {
     return NextResponse.json(
       { error: "Terlalu banyak permintaan audio. Coba lagi sebentar." },
-      { status: 429 }
+      { status: 429, headers: corsHeaders }
     );
   }
 
@@ -204,21 +265,21 @@ export async function GET(request: Request) {
   if (!q) {
     return NextResponse.json(
       { error: "Teks pelafalan tidak boleh kosong." },
-      { status: 400 }
+      { status: 400, headers: corsHeaders }
     );
   }
 
   if (q.length > MAX_TTS_LENGTH) {
     return NextResponse.json(
       { error: `Teks per segmen maksimal ${MAX_TTS_LENGTH} karakter.` },
-      { status: 400 }
+      { status: 400, headers: corsHeaders }
     );
   }
 
   if (!hasArabicChars(q)) {
     return NextResponse.json(
       { error: "Endpoint pelafalan hanya mendukung teks berbahasa Arab." },
-      { status: 400 }
+      { status: 400, headers: corsHeaders }
     );
   }
 
@@ -230,6 +291,7 @@ export async function GET(request: Request) {
     return new NextResponse(new Uint8Array(memHit), {
       status: 200,
       headers: {
+        ...corsHeaders,
         "Content-Type": "audio/mpeg",
         "Cache-Control": "private, max-age=604800",
         "X-TTS-Engine": "cartesia-sonic-3",
@@ -245,6 +307,7 @@ export async function GET(request: Request) {
     return new NextResponse(new Uint8Array(diskHit), {
       status: 200,
       headers: {
+        ...corsHeaders,
         "Content-Type": "audio/mpeg",
         "Cache-Control": "private, max-age=604800",
         "X-TTS-Engine": "cartesia-sonic-3",
@@ -266,6 +329,7 @@ export async function GET(request: Request) {
     return new NextResponse(new Uint8Array(cartesiaBuf), {
       status: 200,
       headers: {
+        ...corsHeaders,
         "Content-Type": "audio/mpeg",
         "Cache-Control": "private, max-age=604800",
         "X-TTS-Engine": "cartesia-sonic-3",
@@ -280,6 +344,7 @@ export async function GET(request: Request) {
     return new NextResponse(new Uint8Array(fallbackBuf), {
       status: 200,
       headers: {
+        ...corsHeaders,
         "Content-Type": "audio/mpeg",
         "Cache-Control": "private, max-age=3600",
         "X-TTS-Engine": "google-fallback",
@@ -290,6 +355,6 @@ export async function GET(request: Request) {
 
   return NextResponse.json(
     { error: "Gagal mengambil audio pelafalan." },
-    { status: 502 }
+    { status: 502, headers: corsHeaders }
   );
 }

@@ -174,6 +174,11 @@ export function AudioPlayerBar() {
         .catch((err: unknown) => {
           if (playTokenRef.current !== token) return;
           if (err instanceof Error && err.name === "AbortError") return;
+          if (err instanceof Error && err.name === "NotAllowedError") {
+            setError("Ketuk tombol Putar untuk memulai murottal.");
+          } else {
+            setError("Audio murottal gagal diputar. Periksa koneksi internet.");
+          }
           setIsLoading(false);
           setIsPlaying(false);
         });

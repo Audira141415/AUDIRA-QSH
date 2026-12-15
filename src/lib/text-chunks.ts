@@ -41,6 +41,31 @@ export function cleanArabicForSpeech(raw: string): string {
     .trim();
 }
 
+const HARAKAT_MARKS_RE = /[\u064B-\u065F\u0670]/g;
+const SHORT_ARABIC_SYLLABLE_RE = /^[\u0621-\u064A]{1,2}$/;
+
+/**
+ * Normalizes Arabic text for TTS and inserts short Arabic pauses between
+ * standalone 1-2 letter Iqro syllables so harakat pronunciation stays distinct.
+ */
+export function formatArabicForTts(raw: string): string {
+  const cleaned = cleanArabicForSpeech(raw);
+  if (!cleaned || /[،؛.!?:]/.test(cleaned)) {
+    return cleaned;
+  }
+
+  const tokens = cleaned.split(/\s+/).filter(Boolean);
+  if (tokens.length < 2 || tokens.length > 8) {
+    return cleaned;
+  }
+
+  const allShortSyllables = tokens.every((token) =>
+    SHORT_ARABIC_SYLLABLE_RE.test(token.replace(HARAKAT_MARKS_RE, ""))
+  );
+
+  return allShortSyllables ? tokens.join("، ") : cleaned;
+}
+
 export function splitTextChunks(
   cleaned: string,
   maxLen = 170
